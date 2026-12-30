@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Demo do Lumia</string>
+    <string name="list">Notas</string>
+    <string name="count">Tocado %1$d vezes</string>
+    <string name="tap">Toque aqui</string>
+</resources>

@@ -1,0 +1,40 @@
+<Page
+    x:Class="Droid.AppPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Border Background="{ThemeResource SystemControlHighlightAccentBrush}" Padding="12,8">
+            <TextBlock x:Name="TitleText" FontSize="18" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis"/>
+        </Border>
+        <Grid x:Name="Body" Grid.Row="1"/>
+        <CommandBar x:Name="Bar" Grid.Row="2" ClosedDisplayMode="Minimal"/>
+
+        <Border x:Name="ToastBox" Grid.Row="1" Visibility="Collapsed" IsHitTestVisible="False" VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                Margin="24,0,24,32" Padding="16,10" CornerRadius="18" Background="#F0404040">
+            <TextBlock x:Name="ToastText" Foreground="White" TextWrapping="Wrap" TextAlignment="Center"/>
+        </Border>
+
+        <Grid x:Name="Dialogs" Grid.RowSpan="3"/>
+
+        <Grid x:Name="ErrorPanel" Grid.RowSpan="3" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="ErrorTitle" Margin="16,16,16,8" FontSize="26" FontWeight="Light" TextWrapping="Wrap"/>
+            <ScrollViewer Grid.Row="1" Margin="16,0">
+                <TextBlock x:Name="ErrorText" TextWrapping="Wrap" FontSize="14" IsTextSelectionEnabled="True"/>
+            </ScrollViewer>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="16,8">
+                <Button x:Name="CopyButton" Content="copiar" MinWidth="100" Click="Copy_Click"/>
+                <Button Content="fechar" MinWidth="100" Margin="8,0,0,0" Click="Close_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

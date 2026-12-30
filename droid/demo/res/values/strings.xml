@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Lumia demo</string>
+    <string name="list">Notes</string>
+    <string name="count">Tapped %1$d times</string>
+    <string name="tap">Tap me</string>
+    <color name="accent">#FF0078D7</color>
+    <dimen name="gap">12dp</dimen>
+</resources>

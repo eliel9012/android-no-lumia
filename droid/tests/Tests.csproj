@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>7.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <Optimize>true</Optimize>
+    <DefineConstants Condition="'$(Count)'=='1'">$(DefineConstants);DROID_COUNT</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the portable half of the app: nothing that uses Windows.* -->
+    <Compile Include="../src/Droid/Host.cs;../src/Droid/Dex.cs;../src/Droid/Resources.cs;../src/Droid/Vm.cs;../src/Droid/Java.cs;../src/Droid/Android*.cs" />
+    <Compile Include="*.cs" />
+  </ItemGroup>
+</Project>

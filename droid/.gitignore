@@ -1,0 +1,11 @@
+bin/
+obj/
+out/
+.vs/
+.DS_Store
+*.apk
+!demo/demo.apk
+*.pfx
+*.cer
+
+provas/out/

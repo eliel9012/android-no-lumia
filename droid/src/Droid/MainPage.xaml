@@ -1,0 +1,35 @@
+<Page
+    x:Class="Droid.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Page.BottomAppBar>
+        <CommandBar>
+            <AppBarButton Icon="Add" Label="instalar APK" Click="Install_Click"/>
+            <CommandBar.SecondaryCommands>
+                <AppBarButton Label="instalar a demonstração" Click="Demo_Click"/>
+                <AppBarButton Label="sobre" Click="About_Click"/>
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Margin="16,12,16,8">
+            <TextBlock Text="DROID" FontSize="15" FontWeight="SemiBold" CharacterSpacing="60"/>
+            <TextBlock Text="aplicativos" FontSize="42" FontWeight="Light"/>
+        </StackPanel>
+        <TextBlock x:Name="Status" Grid.Row="1" Margin="16,0,16,8" TextWrapping="Wrap" Opacity="0.7" Visibility="Collapsed"/>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="12,0,12,12">
+                <StackPanel x:Name="Empty" Margin="4,0,4,16" Visibility="Collapsed">
+                    <TextBlock TextWrapping="Wrap" FontSize="16" Text="Nenhum app instalado. Toque em + para escolher um APK ou comece pelo app de demonstração."/>
+                    <Button Content="instalar a demonstração" Margin="0,16,0,0" Click="Demo_Click"/>
+                </StackPanel>
+                <VariableSizedWrapGrid x:Name="Wall" Orientation="Horizontal" ItemWidth="112" ItemHeight="112"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
